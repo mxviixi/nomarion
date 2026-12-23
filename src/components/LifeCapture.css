@@ -1,0 +1,211 @@
+.life-capture {
+  --capture-border: var(--line, currentColor);
+  --capture-muted: var(--muted, currentColor);
+  color: var(--ink, inherit);
+  display: grid;
+  gap: 1rem;
+  inline-size: 100%;
+  max-inline-size: 48rem;
+}
+
+.life-capture__heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.life-capture__heading h2,
+.life-capture__heading p,
+.life-capture__eyebrow {
+  margin: 0;
+}
+
+.life-capture__heading > p {
+  color: var(--capture-muted);
+  max-inline-size: 28rem;
+}
+
+.life-capture__eyebrow {
+  color: var(--capture-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.life-capture form,
+.life-capture__fields {
+  display: grid;
+  gap: 1rem;
+}
+
+.life-capture__fields,
+.life-capture__destinations {
+  border: 0;
+  margin: 0;
+  min-inline-size: 0;
+  padding: 0;
+}
+
+.life-capture__fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.life-capture__field {
+  display: grid;
+  gap: 0.4rem;
+  min-inline-size: 0;
+}
+
+.life-capture__field--wide,
+.life-capture__destinations {
+  grid-column: 1 / -1;
+}
+
+.life-capture__field > span,
+.life-capture__destinations legend {
+  font-weight: 700;
+}
+
+.life-capture small {
+  color: var(--capture-muted);
+  font-size: 0.85em;
+  font-weight: 500;
+}
+
+.life-capture input,
+.life-capture select,
+.life-capture textarea,
+.life-capture button {
+  box-sizing: border-box;
+  font: inherit;
+}
+
+.life-capture input:not([type="radio"]),
+.life-capture select,
+.life-capture textarea {
+  background: var(--panel, transparent);
+  border: 1px solid var(--capture-border);
+  border-radius: 0.7rem;
+  color: inherit;
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding: 0.65rem 0.75rem;
+}
+
+.life-capture textarea {
+  min-block-size: 5.5rem;
+  resize: vertical;
+}
+
+.life-capture__destination-grid {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-block-start: 0.5rem;
+}
+
+.life-capture__destination {
+  align-items: center;
+  border: 1px solid var(--capture-border);
+  border-radius: 0.7rem;
+  cursor: pointer;
+  display: flex;
+  gap: 0.7rem;
+  min-block-size: 2.75rem;
+  min-inline-size: 0;
+  padding: 0.55rem 0.7rem;
+}
+
+.life-capture__destination:has(input:checked) {
+  border-color: var(--accent, currentColor);
+  box-shadow: 0 0 0 1px var(--accent, currentColor);
+}
+
+.life-capture__destination.is-unavailable {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+
+.life-capture__destination input {
+  block-size: 1.25rem;
+  flex: 0 0 auto;
+  inline-size: 1.25rem;
+  margin: 0;
+}
+
+.life-capture__destination span {
+  display: grid;
+  min-inline-size: 0;
+}
+
+.life-capture__review {
+  background: var(--accent-soft, transparent);
+  border: 1px solid var(--capture-border);
+  border-radius: 0.7rem;
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.75rem;
+}
+
+.life-capture__review.is-unavailable {
+  border-style: dashed;
+}
+
+.life-capture__status {
+  min-block-size: 1.5em;
+}
+
+.life-capture__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.life-capture button {
+  background: var(--accent, currentColor);
+  border: 1px solid var(--accent, currentColor);
+  border-radius: 0.7rem;
+  color: var(--accent-ink, Canvas);
+  cursor: pointer;
+  min-block-size: 2.75rem;
+  padding: 0.6rem 1rem;
+}
+
+.life-capture button.is-secondary {
+  background: var(--panel, transparent);
+  border-color: var(--capture-border);
+  color: var(--ink, inherit);
+}
+
+.life-capture :is(input, select, textarea, button):focus-visible {
+  outline: 3px solid var(--focus, currentColor);
+  outline-offset: 2px;
+}
+
+.life-capture :disabled {
+  cursor: not-allowed;
+  opacity: 0.62;
+}
+
+@media (max-width: 32rem) {
+  .life-capture__heading {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .life-capture__fields,
+  .life-capture__destination-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .life-capture *,
+  .life-capture *::before,
+  .life-capture *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

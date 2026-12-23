@@ -1,0 +1,95 @@
+.finance-first-step {
+  width: min(720px, calc(100% - 32px));
+  margin: 24px auto;
+  padding: clamp(20px, 5vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--panel);
+}
+
+.finance-first-step > p:not(.eyebrow) {
+  color: var(--muted);
+}
+
+.finance-first-step .finance-input-group {
+  margin-block: 24px;
+}
+
+.finance-cash-preview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-block: 20px;
+}
+
+@media (max-width: 680px) {
+  .finance-first-step {
+    width: calc(100% - 24px);
+    margin-block: 12px 84px;
+    border-radius: 18px;
+  }
+
+  .finance-cash-preview {
+    grid-template-columns: 1fr;
+  }
+
+  .member-finance-table {
+    overflow: visible;
+  }
+
+  .member-finance-table table,
+  .member-finance-table tbody,
+  .member-finance-table tfoot,
+  .member-finance-table tr,
+  .member-finance-table th,
+  .member-finance-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .member-finance-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .member-finance-table tr {
+    margin-block: 12px;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--panel);
+  }
+
+  .member-finance-table td {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 6px;
+    border: 0;
+  }
+
+  .member-finance-table td::before {
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .member-finance-table td:nth-of-type(1)::before {
+    content: "Income / mo";
+  }
+  .member-finance-table td:nth-of-type(2)::before {
+    content: "Spending / mo";
+  }
+  .member-finance-table td:nth-of-type(3)::before {
+    content: "Investing / mo";
+  }
+  .member-finance-table td:nth-of-type(4)::before {
+    content: "Invested assets";
+  }
+  .member-finance-table td:nth-of-type(5)::before {
+    content: "Status";
+  }
+}

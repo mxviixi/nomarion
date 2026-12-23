@@ -1,0 +1,5 @@
+// Connected live-account pre-release. Do not use for App Store archives.
+PRODUCT_BUNDLE_IDENTIFIER = com.nomarion.app.prerelease
+NOMARION_DISPLAY_NAME = Nomarion Preview
+CURRENT_PROJECT_VERSION = 6
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = $(inherited) NOMARION_PRERELEASE

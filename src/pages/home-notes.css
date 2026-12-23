@@ -1,0 +1,65 @@
+.home-schedule-view {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.home-schedule-view button {
+  min-height: 40px;
+}
+
+.home-schedule-view button.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.home-optional-fields {
+  border-top: 1px solid var(--line);
+  margin-top: 18px;
+  padding-top: 14px;
+}
+
+.home-optional-fields summary {
+  cursor: pointer;
+  font-weight: 600;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.notes-collaboration-status {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 13px;
+  margin: -14px 0 14px;
+}
+
+.notes-collaboration-status [role="status"] {
+  color: var(--ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.note-field textarea,
+.note-title-input,
+.note-conflict {
+  scroll-margin-bottom: 45dvh;
+}
+
+@media (max-width: 780px) {
+  .notes-collaboration-status {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-top: -10px;
+  }
+
+  .notes-editor-panel {
+    padding-bottom: max(140px, calc(env(safe-area-inset-bottom) + 96px));
+  }
+
+  .home-schedule-view button {
+    flex: 1;
+  }
+}

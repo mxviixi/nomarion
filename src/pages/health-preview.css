@@ -1,0 +1,11 @@
+.health-preview-production-parity .health-preview-bar {
+  grid-template-columns: 1fr;
+}
+
+@media (max-width: 650px) {
+  .health-preview-production-parity .health-preview-bar > div:first-child span {
+    display: block;
+    font-size: 10px;
+    line-height: 1.35;
+  }
+}

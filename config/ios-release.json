@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "status": "prepared-unreserved",
+  "productName": "Nomarion",
+  "platform": "ios",
+  "bundleId": "com.nomarion.app",
+  "bundleIdStatus": "proposed-unreserved",
+  "sku": "NOMARION-IOS-1",
+  "skuStatus": "proposed-unreserved",
+  "marketingVersion": "1.0.0",
+  "buildNumber": "1",
+  "primaryLanguage": "en-US",
+  "canonicalWebOrigin": "https://nomarion.com",
+  "apiBaseUrl": "https://nomarion.com/api",
+  "distribution": {
+    "price": "free",
+    "releaseMethod": "manual",
+    "regions": "pending-owner-approval"
+  },
+  "deviceFamily": "pending-native-layout-spike",
+  "minimumIosVersion": "pending-native-dependency-review",
+  "healthInVersionOne": "pending-legal-review",
+  "monetization": {
+    "iosPurchasesEnabled": false,
+    "externalPurchaseLinksEnabled": false
+  },
+  "appleOwnership": {
+    "sellerType": "pending",
+    "sellerLegalName": null,
+    "teamId": null,
+    "accountHolder": null,
+    "adminOrAppManager": null,
+    "releaseOperator": null,
+    "recoveryContact": null
+  }
+}

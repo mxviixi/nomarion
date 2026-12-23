@@ -1,0 +1,26 @@
+node_modules/
+.agent-team/
+dist/
+dist-ios-demo/
+dist-ios-prerelease/
+.wrangler/
+.local/
+.env*
+!.env.example
+test-results/
+playwright-report/
+output/
+work/
+*.trace.zip
+qa-*.png
+*.tsbuildinfo
+supabase/.temp/
+
+# macOS filesystem metadata
+.DS_Store
+general-access.txt
+.dev.vars*
+!.dev.vars.example
+
+# Private local board records
+data/features.json
