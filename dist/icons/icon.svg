@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <style>
+    .background { fill: #252a32; }
+    .primary { fill: #fff; }
+    .secondary { fill: #a7afbc; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #e2e7ef; }
+      .primary { fill: #1b2028; }
+      .secondary { fill: #606772; }
+    }
+  </style>
+  <rect class="background" width="48" height="48" rx="11.25"/>
+  <g transform="translate(3.6 3.6) scale(.85)">
+    <path class="primary" d="M9 18c0-1.8 1.1-3 3-3.2.7-.1 1.4 0 2 .2l26.3 15.5c.3.2.5.6.5 1.1v3.2c0 1.8-.9 2.8-3.2 3.8l-1.6.9c-1.2.6-2.3.5-3.4-.1l-12.1-7.3-1.1-.6v5.9c0 1.7-1 2.7-2.6 2.7-.7 0-1.3-.2-2-.6l-4.1-2.3C9.5 36.5 9 35.5 9 34.2V18Z"/>
+    <path class="secondary" d="m15.6 12.8 7.9-4.6c1.3-.8 2.7-.8 4 0l12.1 7.8c.8.5 1.2 1.4 1.2 2.4V28L15.6 12.8Z"/>
+  </g>
+</svg>
