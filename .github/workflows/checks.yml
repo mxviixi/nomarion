@@ -1,0 +1,43 @@
+name: Nomarion checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [unit, db, build, agent-team, e2e]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm --version | grep '^11[.]'
+      - run: npm ci
+      - if: matrix.suite == 'unit'
+        run: npm test
+      - if: matrix.suite == 'db'
+        run: npm run test:db
+      - if: matrix.suite == 'build'
+        run: npm run build -- --outDir work/build
+      - if: matrix.suite == 'agent-team'
+        run: npm run test:agent-team
+      - if: matrix.suite == 'e2e'
+        run: |
+          npx playwright install --with-deps
+          npm run test:e2e
+      - name: Verify release snapshot
+        if: always()
+        run: git diff --exit-code HEAD -- dist/
